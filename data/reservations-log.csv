@@ -1,0 +1,2 @@
+ReservationID,RoomNumber,RoomType,GuestName,GuestEmail,GuestPhone,CheckInDate,CheckOutDate,Nights,Guests,Extras,Subtotal,Discount,Tax,TotalAmount,Paid,Status,UpdatedAt
+RES-1001,101,Standard,rakesh,patil@gmail.com,142783452,2026-11-27,2026-11-29,2,1,BREAKFAST,250.00,0.00,30.00,280.00,true,CHECKED_OUT,2026-11-27T13:13:24.344989100Z

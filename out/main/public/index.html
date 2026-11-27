@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Horizon Hotel — Hospitality Operations Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to workspace</a>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-4h6v4"/>
+            <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-kicker">JAVA 21 HOSPITALITY CONSOLE · 10 ROOMS</div>
+          <h1>Grand Horizon Hotel</h1>
+          <p class="subtitle">Reservations, live room availability, itemized billing, and persistent JSON/CSV file records</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="availability-pill" id="quickEmptyBtn" type="button" aria-live="polite" title="Jump to empty rooms">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="availabilityPillText">Loading rooms...</span>
+        </button>
+        <button class="btn btn-secondary" id="saveRecordsBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          <span>Save to File</span>
+        </button>
+        <button class="btn btn-accent" id="newReservationBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          <span>New Reservation</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Hotel operational metrics">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Total Capacity</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value tabular" id="kpiTotalRooms">10</strong>
+        <span class="kpi-meta">Rooms 101 – 110</span>
+      </article>
+
+      <article class="kpi-card kpi-available kpi-interactive" id="kpiEmptyCard" role="button" tabindex="0" aria-label="View empty rooms">
+        <div class="kpi-head">
+          <span class="kpi-label">Empty Rooms</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value tabular" id="kpiAvailableRooms">—</strong>
+        <span class="kpi-meta" id="kpiOccupancyRate">0% occupied</span>
+      </article>
+
+      <article class="kpi-card kpi-reserved">
+        <div class="kpi-head">
+          <span class="kpi-label">Reserved</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value tabular" id="kpiReservedRooms">—</strong>
+        <span class="kpi-meta">Awaiting arrival</span>
+      </article>
+
+      <article class="kpi-card kpi-occupied">
+        <div class="kpi-head">
+          <span class="kpi-label">Occupied</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value tabular" id="kpiOccupiedRooms">—</strong>
+        <span class="kpi-meta">Checked-in guests</span>
+      </article>
+
+      <article class="kpi-card kpi-revenue">
+        <div class="kpi-head">
+          <span class="kpi-label">Collected Revenue</span>
+          <span class="kpi-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+        </div>
+        <strong class="kpi-value tabular" id="kpiRevenue">$0.00</strong>
+        <span class="kpi-meta tabular" id="kpiPendingRevenue">$0.00 active stays</span>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Hotel management sections">
+      <button class="tab active" id="tab-rooms" data-tab="rooms" type="button" role="tab" aria-selected="true" aria-controls="panel-rooms">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Rooms Overview (10)</span>
+      </button>
+      <button class="tab" id="tab-empty" data-tab="empty" type="button" role="tab" aria-selected="false" aria-controls="panel-empty">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Check Empty Rooms</span>
+      </button>
+      <button class="tab" id="tab-reservations" data-tab="reservations" type="button" role="tab" aria-selected="false" aria-controls="panel-reservations">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Reservations Ledger</span>
+      </button>
+      <button class="tab" id="tab-billing" data-tab="billing" type="button" role="tab" aria-selected="false" aria-controls="panel-billing">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+        <span>Bill Calculator</span>
+      </button>
+      <button class="tab" id="tab-records" data-tab="records" type="button" role="tab" aria-selected="false" aria-controls="panel-records">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Saved File Records</span>
+      </button>
+    </nav>
+
+    <main id="mainContent" class="main-content">
+      <!-- TAB 1: ROOMS OVERVIEW -->
+      <section class="tab-panel active" id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms">
+        <div class="floor-strip card" aria-label="10-room floor status map">
+          <div class="floor-strip-head">
+            <div>
+              <h2>Room Availability Matrix (101 – 110)</h2>
+              <p class="muted">Click any room tile to reserve an empty room or manage an active guest stay.</p>
+            </div>
+            <div class="legend" aria-label="Status legend">
+              <span class="legend-item"><span class="legend-dot dot-AVAILABLE"></span>Empty</span>
+              <span class="legend-item"><span class="legend-dot dot-RESERVED"></span>Reserved</span>
+              <span class="legend-item"><span class="legend-dot dot-OCCUPIED"></span>Occupied</span>
+            </div>
+          </div>
+          <div class="floor-tiles" id="floorTiles"></div>
+        </div>
+
+        <div class="panel-toolbar">
+          <div class="filter-group" id="roomStatusFilters" role="group" aria-label="Filter rooms by status">
+            <button class="chip active" data-status="ALL" type="button">All Rooms</button>
+            <button class="chip" data-status="AVAILABLE" type="button">Empty / Available</button>
+            <button class="chip" data-status="RESERVED" type="button">Reserved</button>
+            <button class="chip" data-status="OCCUPIED" type="button">Occupied</button>
+          </div>
+          <div class="filter-controls">
+            <label class="sr-only" for="roomTypeFilter">Filter by room type</label>
+            <select id="roomTypeFilter">
+              <option value="ALL">All Room Types</option>
+              <option value="Standard">Standard</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Executive Suite">Executive Suite</option>
+              <option value="Presidential Penthouse">Presidential Penthouse</option>
+            </select>
+          </div>
+        </div>
+        <div class="room-grid" id="roomsGrid"></div>
+      </section>
+
+      <!-- TAB 2: CHECK EMPTY ROOMS -->
+      <section class="tab-panel" id="panel-empty" role="tabpanel" aria-labelledby="tab-empty">
+        <div class="empty-banner">
+          <div>
+            <h2>Check Empty Rooms</h2>
+            <p id="emptySummaryText" aria-live="polite">Checking live availability across all 10 rooms...</p>
+          </div>
+          <div class="empty-filters">
+            <label>
+              Room Type
+              <select id="emptyTypeFilter">
+                <option value="ALL">Any Type</option>
+                <option value="Standard">Standard</option>
+                <option value="Deluxe">Deluxe</option>
+                <option value="Executive Suite">Executive Suite</option>
+                <option value="Presidential Penthouse">Presidential Penthouse</option>
+              </select>
+            </label>
+            <label>
+              Min Guests
+              <select id="emptyGuestsFilter">
+                <option value="">Any</option>
+                <option value="1">1+ Guest</option>
+                <option value="2">2+ Guests</option>
+                <option value="3">3+ Guests</option>
+                <option value="4">4 Guests</option>
+              </select>
+            </label>
+            <label>
+              Max Nightly Rate ($)
+              <input id="emptyMaxRateFilter" type="number" min="0" step="10" placeholder="e.g. 200">
+            </label>
+            <button class="btn btn-primary" id="checkEmptyBtn" type="button">Check Availability</button>
+          </div>
+        </div>
+        <div class="room-grid" id="emptyRoomsGrid"></div>
+      </section>
+
+      <!-- TAB 3: RESERVATIONS LEDGER -->
+      <section class="tab-panel" id="panel-reservations" role="tabpanel" aria-labelledby="tab-reservations">
+        <div class="panel-toolbar">
+          <div class="filter-group" id="resStatusFilters" role="group" aria-label="Filter reservations by status">
+            <button class="chip active" data-status="ALL" type="button">All Records</button>
+            <button class="chip" data-status="RESERVED" type="button">Reserved</button>
+            <button class="chip" data-status="CHECKED_IN" type="button">Checked In</button>
+            <button class="chip" data-status="CHECKED_OUT" type="button">Checked Out</button>
+            <button class="chip" data-status="CANCELLED" type="button">Cancelled</button>
+          </div>
+          <div class="filter-controls">
+            <label class="sr-only" for="resSearchInput">Search reservations</label>
+            <input id="resSearchInput" type="search" placeholder="Search guest, ID, or room #...">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Room</th>
+                <th>Guest</th>
+                <th>Stay Dates</th>
+                <th>Nights / Guests</th>
+                <th>Total Bill</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: BILL CALCULATOR -->
+      <section class="tab-panel" id="panel-billing" role="tabpanel" aria-labelledby="tab-billing">
+        <div class="billing-layout">
+          <form class="card form-card" id="billCalcForm" novalidate>
+            <h2>Interactive Bill Calculator</h2>
+            <p class="muted">Compute an itemized hotel bill using live Java backend pricing, extras, discounts, and 12% hospitality tax.</p>
+
+            <div class="form-row">
+              <label>
+                Room (101 – 110)
+                <select id="calcRoomSelect" required></select>
+              </label>
+              <label>
+                Number of Nights
+                <input id="calcNights" type="number" min="1" max="365" value="2" required>
+              </label>
+            </div>
+
+            <div class="extras-fieldset">
+              <span class="field-label">Optional Add-On Services</span>
+              <div class="extras-checklist" id="calcExtrasList"></div>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Custom Fee ($)
+                <input id="calcCustomFee" type="number" min="0" step="0.01" value="0">
+              </label>
+              <label>
+                Custom Fee Description
+                <input id="calcCustomFeeLabel" type="text" placeholder="e.g. Minibar / Parking">
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Discount (%)
+                <input id="calcDiscount" type="number" min="0" max="50" step="1" value="0">
+              </label>
+              <label>
+                Promo Code
+                <input id="calcPromo" type="text" placeholder="WEEKEND10, VIP20, DIRECT5">
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Calculate Bill</button>
+              <button class="btn btn-accent" id="bookFromCalcBtn" type="button">Reserve With These Options</button>
+            </div>
+          </form>
+
+          <aside class="card invoice-card" id="calcInvoiceCard">
+            <div class="invoice-header">
+              <div>
+                <h3>Itemized Bill Preview</h3>
+                <p class="muted" id="calcRoomSubtitle">Select options to calculate</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="printCalcInvoiceBtn" type="button">Print Estimate</button>
+            </div>
+            <div id="calcInvoiceBody" class="invoice-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 5: SAVED FILE RECORDS -->
+      <section class="tab-panel" id="panel-records" role="tabpanel" aria-labelledby="tab-records">
+        <div class="records-grid">
+          <div class="card">
+            <h2>Persistent File Storage</h2>
+            <p class="muted">Every reservation, check-in, checkout, cancellation, and bill update is automatically saved atomically to disk in both JSON and CSV formats.</p>
+
+            <dl class="storage-meta">
+              <div>
+                <dt>JSON Database File</dt>
+                <dd><code id="jsonFilePath">—</code></dd>
+              </div>
+              <div>
+                <dt>CSV Ledger File</dt>
+                <dd><code id="csvFilePath">—</code></dd>
+              </div>
+              <div>
+                <dt>Last Saved Timestamp</dt>
+                <dd class="tabular" id="lastSavedAt">—</dd>
+              </div>
+            </dl>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" id="manualSaveBtn" type="button">Save All Records Now</button>
+              <a class="btn btn-secondary" href="/api/records/export/json" download="hotel-records.json">Download JSON</a>
+              <a class="btn btn-secondary" href="/api/records/export/csv" download="reservations-log.csv">Download CSV</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="invoice-header" style="margin-bottom:10px;padding-bottom:8px;">
+              <div>
+                <h3 style="margin:0;">Live File Snapshot (JSON)</h3>
+                <p class="muted" style="margin:2px 0 0;">Direct read from persisted file store</p>
+              </div>
+            </div>
+            <pre class="code-preview" id="jsonPreviewBox">Loading saved file preview...</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal-backdrop" id="reservationModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resModalTitle">
+      <div class="modal-header">
+        <h2 id="resModalTitle">New Room Reservation</h2>
+        <button class="icon-btn" id="closeResModalBtn" type="button" aria-label="Close reservation dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="reservationForm" class="modal-body" novalidate>
+        <input type="hidden" id="resEditId">
+
+        <div class="error-summary" id="resErrorSummary" role="alert" tabindex="-1" hidden>
+          <strong id="resErrorTitle">Please fix the following before submitting:</strong>
+          <ul id="resErrorList"></ul>
+        </div>
+
+        <div class="form-row">
+          <label for="resRoomSelect">
+            Room
+            <select id="resRoomSelect" required></select>
+          </label>
+          <label for="resGuests">
+            Number of Guests
+            <input id="resGuests" type="number" min="1" max="4" value="1" required>
+            <span class="field-error" id="err-resGuests"></span>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="resGuestName">
+            Guest Full Name *
+            <input id="resGuestName" type="text" required placeholder="e.g. Aarav Sharma">
+            <span class="field-error" id="err-resGuestName"></span>
+          </label>
+          <label for="resGuestPhone">
+            Phone Number
+            <input id="resGuestPhone" type="tel" placeholder="+1 555-0199">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="resGuestEmail">
+            Guest Email
+            <input id="resGuestEmail" type="email" placeholder="guest@example.com">
+            <span class="field-error" id="err-resGuestEmail"></span>
+          </label>
+          <label for="resPromoCode">
+            Promo Code (optional)
+            <input id="resPromoCode" type="text" placeholder="WEEKEND10 / VIP20 / DIRECT5">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label for="resCheckIn">
+            Check-In Date *
+            <input id="resCheckIn" type="date" required>
+            <span class="field-error" id="err-resCheckIn"></span>
+          </label>
+          <label for="resCheckOut">
+            Check-Out Date *
+            <input id="resCheckOut" type="date" required>
+            <span class="field-error" id="err-resCheckOut"></span>
+          </label>
+        </div>
+
+        <div class="extras-fieldset">
+          <span class="field-label">Add-On Services</span>
+          <div class="extras-checklist" id="resExtrasList"></div>
+        </div>
+
+        <div class="form-row">
+          <label for="resCustomFee">
+            Custom Fee ($)
+            <input id="resCustomFee" type="number" min="0" step="0.01" value="0">
+          </label>
+          <label for="resDiscount">
+            Discount (%)
+            <input id="resDiscount" type="number" min="0" max="50" step="1" value="0">
+          </label>
+        </div>
+
+        <label for="resNotes">
+          Notes / Special Requests
+          <textarea id="resNotes" rows="2" placeholder="High floor, late arrival, dietary preferences..."></textarea>
+        </label>
+
+        <label class="checkbox-inline" id="immediateCheckInWrap">
+          <input id="resImmediateCheckIn" type="checkbox">
+          <span>Check in immediately upon booking (mark room Occupied)</span>
+        </label>
+
+        <div class="modal-bill-preview" id="resBillPreview"></div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancelResModalBtn" type="button">Cancel</button>
+          <button class="btn btn-primary" id="submitResBtn" type="submit">Confirm Reservation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- INVOICE / BILL DETAILS MODAL -->
+  <div class="modal-backdrop" id="invoiceModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="invoiceModalTitle">
+      <div class="modal-header">
+        <h2 id="invoiceModalTitle">Guest Invoice</h2>
+        <button class="icon-btn" id="closeInvoiceModalBtn" type="button" aria-label="Close invoice dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="invoiceModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="printModalInvoiceBtn" type="button">Print Receipt</button>
+        <button class="btn btn-primary" id="closeInvoiceOkBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

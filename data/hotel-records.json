@@ -1,0 +1,191 @@
+{
+  "hotelName": "Grand Horizon Hotel",
+  "maxRooms": 10,
+  "lastSavedAt": "2026-11-27T13:17:32.662853900Z",
+  "nextReservationSeq": 1002,
+  "rooms": [
+    {
+      "roomNumber": 101,
+      "type": "Standard",
+      "nightlyRate": 100.0,
+      "maxGuests": 2,
+      "amenities": [
+        "Queen Bed",
+        "High-Speed Wi-Fi",
+        "City View"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 102,
+      "type": "Standard",
+      "nightlyRate": 100.0,
+      "maxGuests": 2,
+      "amenities": [
+        "Queen Bed",
+        "High-Speed Wi-Fi",
+        "Workspace"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 103,
+      "type": "Standard",
+      "nightlyRate": 110.0,
+      "maxGuests": 2,
+      "amenities": [
+        "Twin Beds",
+        "High-Speed Wi-Fi",
+        "Courtyard View"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 104,
+      "type": "Standard",
+      "nightlyRate": 110.0,
+      "maxGuests": 2,
+      "amenities": [
+        "Queen Bed",
+        "Smart TV",
+        "Coffee Bar"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 105,
+      "type": "Deluxe",
+      "nightlyRate": 160.0,
+      "maxGuests": 3,
+      "amenities": [
+        "King Bed",
+        "Private Balcony",
+        "Breakfast Nook"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 106,
+      "type": "Deluxe",
+      "nightlyRate": 160.0,
+      "maxGuests": 3,
+      "amenities": [
+        "King Bed",
+        "Soaking Tub",
+        "Garden View"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 107,
+      "type": "Deluxe",
+      "nightlyRate": 175.0,
+      "maxGuests": 3,
+      "amenities": [
+        "King Bed",
+        "Corner Balcony",
+        "Espresso Machine"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 108,
+      "type": "Executive Suite",
+      "nightlyRate": 240.0,
+      "maxGuests": 4,
+      "amenities": [
+        "King Bed + Sofa",
+        "Executive Lounge",
+        "Dining Area"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 109,
+      "type": "Executive Suite",
+      "nightlyRate": 260.0,
+      "maxGuests": 4,
+      "amenities": [
+        "King Bed + Study",
+        "Panoramic Windows",
+        "Lounge Access"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    },
+    {
+      "roomNumber": 110,
+      "type": "Presidential Penthouse",
+      "nightlyRate": 400.0,
+      "maxGuests": 4,
+      "amenities": [
+        "Skyline Terrace",
+        "Private Butler",
+        "Spa Suite"
+      ],
+      "status": "AVAILABLE",
+      "activeReservationId": null
+    }
+  ],
+  "reservations": [
+    {
+      "id": "RES-1001",
+      "roomNumber": 101,
+      "guestName": "rakesh",
+      "guestEmail": "patil@gmail.com",
+      "guestPhone": "142783452",
+      "checkInDate": "2026-11-27",
+      "checkOutDate": "2026-11-29",
+      "nights": 2,
+      "guests": 1,
+      "extras": [
+        "BREAKFAST"
+      ],
+      "customFee": 0.0,
+      "customFeeLabel": "Misc Charges",
+      "discountPercent": 0.0,
+      "promoCode": null,
+      "status": "CHECKED_OUT",
+      "bill": {
+        "roomNumber": 101,
+        "roomType": "Standard",
+        "nightlyRate": 100.0,
+        "nights": 2,
+        "roomCharge": 200.0,
+        "extraItems": [
+          {
+            "code": "BREAKFAST",
+            "label": "Breakfast Package",
+            "unitPrice": 25.0,
+            "pricingType": "PER_NIGHT",
+            "quantity": 2,
+            "amount": 50.0
+          }
+        ],
+        "extrasCharge": 50.0,
+        "customFee": 0.0,
+        "customFeeLabel": "Misc Charges",
+        "subtotal": 250.0,
+        "discountPercent": 0.0,
+        "promoCode": null,
+        "discountAmount": 0.0,
+        "taxableAmount": 250.0,
+        "taxRate": 0.12,
+        "taxAmount": 30.0,
+        "totalAmount": 280.0
+      },
+      "paid": true,
+      "notes": "",
+      "createdAt": "2026-11-27T13:12:53.547123900Z",
+      "updatedAt": "2026-11-27T13:13:24.344989100Z"
+    }
+  ]
+}
